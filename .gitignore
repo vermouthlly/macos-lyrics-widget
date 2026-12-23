@@ -1,0 +1,25 @@
+**/.DS_Store
+dist/
+desktop/macos/.build/
+lyrics-cache/
+/agent
+/core
+
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Personal music library exports & generated snapshots
+input/music-library.xml
+snapshot/*.json
+snapshot/*.jsonl
+!snapshot/.gitkeep
+
+# Local AI / editor tooling state
+.agents/
+.cadk/
+.codex/
+.superpowers/

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+  <dict>
+    <key>Tracks</key>
+    <dict>
+      <key>1</key>
+      <dict>
+        <key>Name</key><string>Ambient Compile</string>
+        <key>Artist</key><string>Signal Harbor</string>
+        <key>Album</key><string>Night Buffer</string>
+        <key>Genre</key><string>Electronic</string>
+        <key>Total Time</key><integer>214000</integer>
+        <key>Track ID</key><integer>1</integer>
+      </dict>
+      <key>2</key>
+      <dict>
+        <key>Name</key><string>Rain Window</string>
+        <key>Artist</key><string>Glass Array</string>
+        <key>Album</key><string>Quiet Circuit</string>
+        <key>Genre</key><string>Ambient</string>
+        <key>Total Time</key><integer>231000</integer>
+        <key>Track ID</key><integer>2</integer>
+      </dict>
+    </dict>
+    <key>Playlists</key>
+    <array>
+      <dict>
+        <key>Name</key><string>Late Night Coding</string>
+        <key>Playlist Items</key>
+        <array>
+          <dict><key>Track ID</key><integer>1</integer></dict>
+          <dict><key>Track ID</key><integer>2</integer></dict>
+        </array>
+      </dict>
+    </array>
+  </dict>
+</plist>
