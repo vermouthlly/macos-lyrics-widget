@@ -1,174 +1,188 @@
 <div align="center">
   <img src="desktop/macos/Resources/AppIcon.png" alt="PrivateRadioWidget Icon" width="96" />
-  <h1>Private Radio Widget（私人音乐小窗）</h1>
-  <p>一款桌面优先的原生 macOS 浮窗音乐组件，集成 <strong>Apple Music 控制与同步歌词</strong>、<strong>Kimi AI 歌曲点评</strong> 与 <strong>Sony WH-1000XM4 原生蓝牙控制</strong>。</p>
+  <h1>Private Radio Widget</h1>
+  <p><strong>Native macOS Liquid Glass floating lyrics widget for Apple Music — with optional AI song insights and native Sony WH-1000XM4 Bluetooth control.</strong></p>
+
+  <p>
+    <a href="https://github.com/vermouthlly/macos-lyrics-widget/releases/latest">
+      <img src="https://img.shields.io/github/v/release/vermouthlly/macos-lyrics-widget?display_name=tag&style=flat-square&color=ff2d55" alt="Latest Release" />
+    </a>
+    <img src="https://img.shields.io/badge/macOS-13.0%2B%20(Liquid%20Glass%20on%2026%2B)-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 13.0+" />
+    <img src="https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6" />
+    <img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.22+" />
+    <a href="LICENSE">
+      <img src="https://img.shields.io/github/license/vermouthlly/macos-lyrics-widget?style=flat-square" alt="MIT License" />
+    </a>
+  </p>
+
+  <p>
+    <strong>English</strong> · <a href="README_CN.md">简体中文</a>
+  </p>
+
+  <p>
+    <a href="https://github.com/vermouthlly/macos-lyrics-widget/releases/latest"><strong>⬇️ Download Latest Release (macOS Apple Silicon)</strong></a>
+  </p>
 </div>
+
+> **Works out of the box:** No API key or Sony headphones required. Install and launch to use it immediately as a sleek, native Apple Music floating lyrics & playback widget. AI song commentary and WH-1000XM4 Bluetooth controls are built-in extras that activate whenever you want them.
 
 ---
 
-## 界面预览
+## Screenshots
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/full-player.png" alt="完整模式：播放控制、同步歌词与 Kimi 歌曲点评" width="360" />
+      <img src="docs/screenshots/full-player.png" alt="Full Mode: Apple Music controls, synced lyrics, and AI song portrait" width="360" />
       <br />
-      <sub><b>完整模式</b>：Apple Music 播放卡片 + 同步歌词 + Kimi 歌曲画像（演唱 / 歌词 / 出处）</sub>
+      <sub><b>Full Widget</b>: Apple Music card + real-time synced lyrics + AI song portrait (Vocals / Lyrics / Origin)</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/screenshots/headphones-xm4.png" alt="Sony WH-1000XM4 耳机控制详情页" width="360" />
+      <img src="docs/screenshots/headphones-xm4.png" alt="Sony WH-1000XM4 native macOS Bluetooth control panel" width="360" />
       <br />
-      <sub><b>Sony WH-1000XM4 控制面板</b>：蓝牙状态、电量、降噪/环境声与交互设置</sub>
+      <sub><b>Sony WH-1000XM4 Panel</b>: Native macOS battery, ANC, Ambient Sound, and interaction controls</sub>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="docs/screenshots/lyrics-only.png" alt="仅歌词迷你模式" width="420" />
+      <img src="docs/screenshots/lyrics-only.png" alt="Compact lyrics-only mini bar" width="420" />
       <br />
-      <sub><b>仅歌词迷你条</b>：一键收起为轻量滚动歌词条，保留顶部切歌与播放控制</sub>
+      <sub><b>Lyrics-Only Mini Bar</b>: Collapse into a slim floating ticker while keeping quick playback controls on top</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 核心功能
+## Highlights
 
-### 1. 原生 macOS 浮窗播放器与实时歌词
-- **Liquid Glass 材质小窗**：无标题栏悬浮窗，默认贴靠屏幕右上角，支持整窗拖动、四角缩放与一键收起/展开。
-- **Apple Music 无缝联动**：订阅系统 `com.apple.Music.playerInfo` 分布式通知并结合防撕裂 AppleScript 轮询，适配 Crossfade / AutoMix 无缝切歌。
-- **双源同步歌词与手动匹配**：优先读取本地缓存 `lyrics-cache/`，未命中时自动通过 **LRCLIB** 与 **网易云音乐** 拉取 LRC 同步歌词；支持弹窗模糊搜索候选歌词并手动绑定，支持菜单栏快捷微调歌词偏移。
-- **仅歌词模式**：点击左上角箭头即可折叠为紧凑歌词条，同时在顶部保留上一首、播放/暂停、下一首快捷控制。
+### 1. Native macOS Floating Player & Real-Time Synced Lyrics
+- **Liquid Glass floating surface**: Borderless, unobtrusive window docked to the top-right by default, freely draggable, resizable from all four corners, and collapsible into a compact lyrics bar with one click. Automatically enables native Liquid Glass materials on macOS 26+.
+- **Seamless Apple Music sync**: Subscribes to `com.apple.Music.playerInfo` distributed notifications paired with anti-tearing AppleScript polling for smooth Crossfade / AutoMix transitions.
+- **Dual-source LRC engine & manual override**: Automatically fetches synced lyrics from **LRCLIB** and **NetEase Cloud Music** with local caching. Includes a built-in fuzzy search sheet to bind alternative lyrics and menu bar offset fine-tuning.
 
-### 2. Kimi AI 歌曲点评（结构化歌曲画像）
-- 切歌后自动调用 Moonshot `/v1/responses` 接口（默认模型 `kimi-k3.1-pro-highspeed`），结合受控联网搜索（`max_tool_calls: 1`）与严格 JSON Schema 输出三段结构化点评：
-  - **演唱**：聚焦声线、气息、咬字、音区转换、力度与情感表达。
-  - **歌词**：概括叙事视角、核心关系与情绪变化。
-  - **出处**：核实是否来源于动漫或电视剧（片头曲 / 片尾曲 / 主题曲 / 插曲）。
-- 按歌曲维度缓存结果，切回已点评歌曲秒开；未配置密钥或网络异常时优雅回退到本地占位文案。
+### 2. Native Sony WH-1000XM4 Control on macOS (No Mobile App Needed)
+- Talks directly to paired **Sony WH-1000XM4** headphones over macOS `IOBluetooth` RFCOMM — no phone app, no third-party drivers:
+  - Live headphone icon and battery percentage in the macOS menu bar;
+  - One-click menu bar toggles for **Active Noise Cancellation (ANC)** and **Touch Sensor Control**;
+  - Full control panel for **Ambient Sound level (0–20)**, **Focus on Voice**, **Speak-to-Chat** (toggle + timeout), **Pause When Removed**, and **Auto Power Off**.
 
-### 3. Sony WH-1000XM4 原生蓝牙控制
-- 直接通过 macOS `IOBluetooth` RFCOMM 协议与已配对的 **WH-1000XM4** 通信，无需第三方驱动或手机 App：
-  - 菜单栏常驻耳机图标与实时电量百分比；
-  - 菜单栏快捷切换降噪（ANC）与触摸板控制；
-  - 完整详情页支持环境声级别（0–20）、聚焦人声、Speak-to-Chat 开关与聆听时长、摘下暂停、摘下后自动关机。
+### 3. Structured AI Song Portrait (Optional, Powered by Kimi)
+- Automatically generates a concise, three-part breakdown on track change via Moonshot's `/v1/responses` API (default `kimi-k3.1-pro-highspeed`) with controlled web search and strict JSON Schema:
+  - **Vocals**: timbre, phrasing, dynamics, register shifts, and emotional delivery.
+  - **Lyrics**: narrative perspective, core relationship, and emotional arc.
+  - **Origin**: verifies whether the track is an anime/drama OP, ED, theme, or insert song.
+- Cached locally per track so revisited songs load instantly; gracefully falls back when no API key is configured.
 
-### 4. 本地曲库画像（可选）
-- 支持导入从 macOS「音乐」App 导出的 XML 曲库（参考 [input/music-library.example.xml](input/music-library.example.xml)），在本地生成结构化曲目与口味画像。
-
----
-
-## 架构概览
-
-项目采用 **原生 SwiftUI/AppKit 壳 + 两个轻量本地 Go 服务** 架构，由桌面 App 统一拉起、保活并在退出时自动回收：
-
-```text
-desktop/macos/   SwiftUI + AppKit 原生小窗、菜单栏常驻、XM4 蓝牙控制、服务托管（ServiceSupervisor）
-cmd/core/        本地 Core 服务（127.0.0.1:8080）：上下文解析、Kimi 歌曲点评与缓存
-cmd/agent/       本地 Agent 服务（127.0.0.1:8787）：Apple Music 控制、歌词搜索缓存、曲库导入与桌面采样
-internal/core/   Core 业务逻辑与 Moonshot Responses/Chat 适配
-internal/agent/  AppleScript 播放控制、LRCLIB/Netease 歌词引擎、XML 曲库解析
-script/          开发运行脚本（build_and_run.sh）与独立 .app 打包脚本（package_app.sh）
-```
+### 4. Local Music Library Profiling (Optional)
+- Import an exported Apple Music XML library (see [input/music-library.example.xml](input/music-library.example.xml)) to build a local structured track and taste snapshot.
 
 ---
 
-## 环境要求
+## Quick Install (Recommended)
 
-- **macOS 13.0+**（在 macOS 26+ 自动启用原生 Liquid Glass 窗口表面）
-- **Go 1.22+**
-- **Swift 6.0+ / Xcode Command Line Tools**
-- **Apple Music**（需授予「自动化」权限以读取和控制播放状态）
-- **Moonshot API Key**（可选，仅 Kimi 歌曲点评功能需要）
+1. Download **`PrivateRadioWidget-v0.1.0-macos-arm64.zip`** from [**GitHub Releases**](https://github.com/vermouthlly/macos-lyrics-widget/releases/latest).
+2. Unzip and drag **`PrivateRadioWidget.app`** into `/Applications`.
+3. Because this open-source build is ad-hoc signed (not Apple-notarized), clear the macOS quarantine attribute once before the first launch:
+   ```bash
+   xattr -cr /Applications/PrivateRadioWidget.app
+   ```
+4. Launch **PrivateRadioWidget** from Applications and grant **Automation** permission for Apple Music (and **Bluetooth** permission if you use Sony WH-1000XM4).
 
 ---
 
-## 快速开始
+## Optional: Enable AI Song Portrait (Moonshot / Kimi API Key)
 
-### 1. 配置 Moonshot API Key（启用 Kimi 歌曲点评）
+The app works completely without an API key. To enable AI song insights, configure your Moonshot API key locally (environment variables take precedence over the config file; **no secrets are stored in this repository**):
 
-支持两种本机配置方式（进程环境变量优先级高于本机配置文件，**仓库源码不包含任何密钥**）：
-
-**方式 A：写入本机私有配置文件（推荐，双击打包版 `.app` 时自动生效）**
+**Option A: Local config file (recommended for double-clicking `.app`)**
 
 ```bash
 mkdir -p ~/.config/private-radio
 chmod 700 ~/.config/private-radio
 cat > ~/.config/private-radio/env <<'EOF'
-MOONSHOT_API_KEY=你的_Moonshot_API_Key
+MOONSHOT_API_KEY=your_moonshot_api_key
 EOF
 chmod 600 ~/.config/private-radio/env
 ```
 
-**方式 B：通过环境变量启动**
+**Option B: Shell environment variables**
 
 ```bash
-export MOONSHOT_API_KEY='你的_Moonshot_API_Key'
-export MOONSHOT_BASE_URL='https://api.moonshot.cn/v1'      # 可选
-export MOONSHOT_MODEL='kimi-k3.1-pro-highspeed'            # 可选
-export MOONSHOT_WEB_SEARCH='1'                             # 可选，设为 0 可关闭联网搜索
+export MOONSHOT_API_KEY='your_moonshot_api_key'
+export MOONSHOT_BASE_URL='https://api.moonshot.cn/v1'      # optional
+export MOONSHOT_MODEL='kimi-k3.1-pro-highspeed'            # optional
+export MOONSHOT_WEB_SEARCH='1'                             # optional, set 0 to disable web search
 ```
 
-### 2. 开发模式运行
+---
 
-直接运行脚本，会自动编译并启动小窗（若本地 `:8080` / `:8787` 未在线，小窗会自动拉起 Go Core 与 Agent）：
+## Build from Source
+
+### Requirements
+- **macOS 13.0+** (macOS 26+ for native Liquid Glass surface)
+- **Go 1.22+**
+- **Swift 6.0+ / Xcode Command Line Tools**
+- **Apple Music**
+
+### Development Run
+
+Automatically builds and launches the floating widget along with its supervised Go services (`:8080` and `:8787`):
 
 ```bash
 ./script/build_and_run.sh
 ```
 
-也可以分终端手动启动后端服务便于调试：
+Service logs are written to `~/Library/Logs/PrivateRadioWidget/`.
+
+### Package Standalone `.app`
+
+Bundle the Swift client and both Go binaries (`private-radio-core`, `private-radio-agent`) into a self-contained `dist/PrivateRadioWidget.app`:
 
 ```bash
-go run ./cmd/core
-go run ./cmd/agent
-```
+# Build a clean release bundle without personal cache files
+./script/package_app.sh --release --version 0.1.0
 
-服务日志默认写入 `~/Library/Logs/PrivateRadioWidget/`。
-
-### 3. 打包为可双击独立 `.app`
-
-将 Swift 客户端与两个 Go 二进制（`private-radio-core`、`private-radio-agent`）打包为一体化的 `dist/PrivateRadioWidget.app`：
-
-```bash
-# 仅构建并验证
-./script/package_app.sh --verify
-
-# 构建、安装到 /Applications/PrivateRadioWidget.app 并启动验证
+# Build, install to /Applications/PrivateRadioWidget.app, and run health checks
 ./script/package_app.sh --install --verify
 ```
 
-首次启动安装版 App 时，会将种子数据初始化到 `~/Library/Application Support/PrivateRadioWidget/`。
-
 ---
 
-## 安全与隐私设计
+## Architecture & Privacy
 
-- **本机回环隔离**：Core（`127.0.0.1:8080`）与 Agent（`127.0.0.1:8787`）默认仅绑定 `127.0.0.1`，不向局域网暴露。
-- **跨站拦截**：服务端仅放行 `127.0.0.1 / localhost / ::1` 的本机 `Origin`，来自外部网页的跨域请求直接返回 `403 Forbidden`；并对 JSON 请求体大小和请求头读取超时做了限制。
-- **密钥与个人数据隔离**：API Key 仅保存在本机环境变量或 `~/.config/private-radio/env`（建议 `0600` 权限）；真实曲库 XML、歌词缓存与构建产物均已列入 `.gitignore`。
+The app pairs a **native SwiftUI / AppKit shell** with **two lightweight local Go services**, automatically spawned, supervised, and cleaned up on exit:
 
----
+```text
+desktop/macos/   SwiftUI + AppKit floating widget, menu bar item, XM4 Bluetooth controller, ServiceSupervisor
+cmd/core/        Local Core service (127.0.0.1:8080): context resolution, AI song portrait & cache
+cmd/agent/       Local Agent service (127.0.0.1:8787): Apple Music control, lyrics search/cache, XML library import
+internal/core/   Core logic & Moonshot Responses/Chat adapter
+internal/agent/  AppleScript playback control, LRCLIB/NetEase lyrics engine, XML library parser
+script/          Dev runner (build_and_run.sh) and standalone .app packager (package_app.sh)
+```
 
-## 本地 API 速查
+- **Loopback-only networking**: Both services bind exclusively to `127.0.0.1` and never expose LAN ports.
+- **Strict Origin guard**: Requests from non-loopback web origins are rejected with `403 Forbidden`, with bounded JSON bodies and header timeouts.
+- **Local-first data**: Lyrics cache, API keys, and optional XML exports stay entirely on your machine.
 
 <details>
-<summary>点击展开常用本地接口示例</summary>
+<summary>Local HTTP API quick reference</summary>
 
 ```bash
-# 读取 Apple Music 当前播放状态
+# Get current Apple Music state
 curl http://127.0.0.1:8787/v1/local/player/state
 
-# 播放控制
+# Playback controls
 curl -X POST http://127.0.0.1:8787/v1/local/player/previous
 curl -X POST http://127.0.0.1:8787/v1/local/player/playpause
 curl -X POST http://127.0.0.1:8787/v1/local/player/next
 
-# 查询 / 模糊搜索歌词
+# Fetch / fuzzy-search synced lyrics
 curl "http://127.0.0.1:8787/v1/local/lyrics?title=晴天&artist=周杰伦"
 curl "http://127.0.0.1:8787/v1/local/lyrics/search?title=晴天&artist=周杰伦&limit=8"
 
-# 导入手工导出的 Apple Music XML 曲库（放置于 input/music-library.xml）
+# Import exported Apple Music XML (placed at input/music-library.xml)
 curl -X POST http://127.0.0.1:8787/v1/local/import-library
 curl "http://127.0.0.1:8787/v1/local/library-tracks?limit=8"
 ```
@@ -177,12 +191,16 @@ curl "http://127.0.0.1:8787/v1/local/library-tracks?limit=8"
 
 ---
 
-## 测试
+## Testing
 
 ```bash
-# Go 后端测试
+# Go backend tests
 CGO_ENABLED=0 go test -v ./...
 
-# macOS Swift 核心逻辑测试
+# macOS Swift unit tests
 swift test --package-path desktop/macos
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).

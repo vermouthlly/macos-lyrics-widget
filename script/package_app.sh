@@ -4,27 +4,41 @@ set -euo pipefail
 APP_NAME="PrivateRadioWidget"
 BUNDLE_ID="com.private-radio.widget"
 MIN_SYSTEM_VERSION="13.0"
+APP_VERSION="0.1.0"
 
 INSTALL=0
 VERIFY=0
+RELEASE=0
 
-for arg in "$@"; do
-  case "$arg" in
+while [ "$#" -gt 0 ]; do
+  case "$1" in
     --install)
       INSTALL=1
       ;;
     --verify)
       VERIFY=1
       ;;
+    --release)
+      RELEASE=1
+      ;;
+    --version)
+      shift
+      if [ "$#" -eq 0 ]; then
+        echo "error: --version requires a value" >&2
+        exit 2
+      fi
+      APP_VERSION="$1"
+      ;;
     -h|--help)
-      echo "usage: $0 [--install] [--verify]" >&2
+      echo "usage: $0 [--install] [--verify] [--release] [--version <ver>]" >&2
       exit 0
       ;;
     *)
-      echo "usage: $0 [--install] [--verify]" >&2
+      echo "usage: $0 [--install] [--verify] [--release] [--version <ver>]" >&2
       exit 2
       ;;
   esac
+  shift
 done
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -64,8 +78,12 @@ fi
 # macOS 27+ dyld requires LC_UUID on all Mach-O executables; force external linking so Apple ld emits LC_UUID.
 GO_LDFLAGS="-linkmode=external"
 
-swift build --package-path "$PACKAGE_DIR" -c release
-SWIFT_BUILD_DIR="$(swift build --package-path "$PACKAGE_DIR" -c release --show-bin-path)"
+SWIFT_BUILD_ARGS=(--package-path "$PACKAGE_DIR" -c release)
+if ! swift build "${SWIFT_BUILD_ARGS[@]}"; then
+  SWIFT_BUILD_ARGS+=(--build-system native)
+  swift build "${SWIFT_BUILD_ARGS[@]}"
+fi
+SWIFT_BUILD_DIR="$(swift build "${SWIFT_BUILD_ARGS[@]}" --show-bin-path)"
 
 rm -rf "$APP_BUNDLE"
 mkdir -p "$APP_MACOS" "$RESOURCE_ROOT"
@@ -106,9 +124,19 @@ copy_dir() {
   fi
 }
 
-copy_dir "$ROOT_DIR/input" "$RESOURCE_ROOT/input"
-copy_dir "$ROOT_DIR/snapshot" "$RESOURCE_ROOT/snapshot"
-copy_dir "$ROOT_DIR/lyrics-cache" "$RESOURCE_ROOT/lyrics-cache"
+if [ "$RELEASE" -eq 1 ]; then
+  mkdir -p "$RESOURCE_ROOT/input" "$RESOURCE_ROOT/snapshot" "$RESOURCE_ROOT/lyrics-cache"
+  if [ -f "$ROOT_DIR/input/music-library.example.xml" ]; then
+    cp "$ROOT_DIR/input/music-library.example.xml" "$RESOURCE_ROOT/input/music-library.example.xml"
+  fi
+  if [ -f "$ROOT_DIR/snapshot/.gitkeep" ]; then
+    cp "$ROOT_DIR/snapshot/.gitkeep" "$RESOURCE_ROOT/snapshot/.gitkeep"
+  fi
+else
+  copy_dir "$ROOT_DIR/input" "$RESOURCE_ROOT/input"
+  copy_dir "$ROOT_DIR/snapshot" "$RESOURCE_ROOT/snapshot"
+  copy_dir "$ROOT_DIR/lyrics-cache" "$RESOURCE_ROOT/lyrics-cache"
+fi
 
 cat >"$INFO_PLIST" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -121,6 +149,10 @@ cat >"$INFO_PLIST" <<PLIST
   <string>$BUNDLE_ID</string>
   <key>CFBundleName</key>
   <string>$APP_NAME</string>
+  <key>CFBundleShortVersionString</key>
+  <string>$APP_VERSION</string>
+  <key>CFBundleVersion</key>
+  <string>$APP_VERSION</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleIconFile</key>
